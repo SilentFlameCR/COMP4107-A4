@@ -4,8 +4,8 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, random_split
 import os
+import numpy as np
 from PIL import Image
-import torchvision.transforms as transforms
 
 # PyTorch dataset for the Linnaeus 5 dataset
 class Linnaeus5Dataset(torch.utils.data.Dataset):
@@ -20,13 +20,6 @@ class Linnaeus5Dataset(torch.utils.data.Dataset):
       for file in files:
         if file.lower().endswith(('.jpg', '.jpeg', '.png')):
           self.image_paths.append(os.path.join(root, file))
-    
-    # Define preprocessing transforms: convert to tensor and normalize
-    # Normalize to [0, 1] range and then standardize with ImageNet stats
-    self.transform = transforms.Compose([
-      transforms.ToTensor(),  # Converts to [0, 1] and changes to CxHxW
-      transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-    ])
     
     # Return nothing    
 
@@ -43,8 +36,11 @@ class Linnaeus5Dataset(torch.utils.data.Dataset):
     img_path = self.image_paths[index]
     image = Image.open(img_path).convert('RGB')
     
-    # Apply preprocessing transforms
-    x = self.transform(image)
+    # Convert to numpy array and normalize to [0, 1]
+    img_array = np.array(image, dtype=np.float32) / 255.0
+    
+    # Convert to tensor and permute to C x H x W format
+    x = torch.from_numpy(img_array).permute(2, 0, 1)
     
     # x is one sample of data
     # y is the same sample of data
@@ -75,7 +71,7 @@ class CNNAutoencoder(nn.Module):
       nn.ConvTranspose2d(32, 16, kernel_size=3, stride=2, padding=1, output_padding=1), # 16x16x16
       nn.ReLU(),
       nn.ConvTranspose2d(16, 3, kernel_size=3, stride=2, padding=1, output_padding=1),  # 3x32x32
-      nn.Tanh()  # Output in range similar to normalized input
+      nn.Sigmoid()  # Output in [0, 1] range to match input preprocessing
     )
   
   def forward(self, x):

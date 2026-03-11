@@ -1,0 +1,94 @@
+COMP4107 Assignment 4 - Question 3 Experimental Results
+========================================================
+
+EXPERIMENT A: ENCODING SIZE
+---------------------------
+Encoding sizes tested: [16, 32, 64, 128, 256]
+
+Results:
+  Size 16: Train=0.063755, Val=0.063283
+  Size 32: Train=0.006614, Val=0.006355
+  Size 64: Train=0.004967, Val=0.004720
+  Size 128: Train=0.003056, Val=0.002959
+  Size 256: Train=0.002258, Val=0.002244
+
+Best encoding size: 256 (Validation Loss: 0.002244)
+
+Observations and Trends:
+[TODO: Analyze how encoding size affects performance. Consider:
+ - Does larger encoding preserve more information?
+ - Is there a point of diminishing returns?
+ - How does it affect overfitting (train vs val gap)?]
+
+
+EXPERIMENT B: NUMBER OF CONVOLUTIONAL LAYERS
+---------------------------------------------
+Number of layers tested: [2, 3, 4]
+
+Results:
+  2 layers: Train=0.000864, Val=0.000810
+  3 layers: Train=0.004752, Val=0.004542
+  4 layers: Train=0.014038, Val=0.013780
+
+Best number of layers: 2 (Validation Loss: 0.000810)
+
+Observations and Trends:
+[TODO: Analyze how network depth affects performance. Consider:
+ - Does deeper network learn better representations?
+ - Is there a trade-off between depth and training difficulty?
+ - How does it affect the train/val performance gap?]
+
+
+EXPERIMENT C: NUMBER OF TRAINING EPOCHS
+----------------------------------------
+Trained for 50 epochs
+
+Best epoch: 49 (Validation Loss: 0.002845)
+Final epoch performance - Train: 0.002927, Val: 0.002845
+
+Observations and Trends:
+[TODO: Analyze training dynamics. Consider:
+ - At what point does the model converge?
+ - Is there evidence of overfitting in later epochs?
+ - What is the optimal stopping point?]
+
+
+EXPERIMENT D: TEST SET EVALUATION
+----------------------------------
+Best model configuration used for test set evaluation:
+- Number of layers: 3
+- Encoding size: 64
+- Training epochs: 49
+
+Test Set Performance (MSE Loss): 0.002785
+
+Comparison:
+- Training Loss: 0.002927
+- Validation Loss: 0.002845
+- Test Loss: 0.002785
+
+Analysis:
+[TODO: Compare test performance to train/val. Consider:
+ - Does the model generalize well to unseen data?
+ - Is test performance similar to validation?
+ - What does this say about the model's robustness?]
+
+
+OVERALL BEST MODEL PARAMETERS
+------------------------------
+Based on validation performance across all experiments:
+- Encoding Size: 256
+- Number of Layers: 2
+- Number of Epochs: 49
+- Validation Performance: 0.000810
+- Test Performance: 0.002785
+
+
+GENERAL OBSERVATIONS
+--------------------
+[TODO: Provide high-level insights about:
+ 1. Which hyperparameter had the most impact on performance?
+ 2. Were there any surprising results?
+ 3. What trade-offs did you observe (e.g., complexity vs performance)?
+ 4. Recommendations for future improvements?]
+
