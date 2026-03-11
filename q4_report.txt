@@ -1,0 +1,142 @@
+COMP4107 Assignment 4 - Question 4 Experimental Results
+========================================================
+
+EXPERIMENT A: PREPROCESSING STRATEGIES
+---------------------------------------
+Preprocessing types tested: ['none', 'normalize', 'standardize']
+
+Results:
+  none: Train=16662.246250, Val=16709.688333
+  normalize: Train=0.005452, Val=0.005286
+  standardize: Train=0.065615, Val=0.064833
+
+Best preprocessing: normalize (Validation Loss: 0.005286)
+
+Observations and Trends:
+[TODO: Analyze how preprocessing affects performance. Consider:
+ - Which preprocessing strategy works best and why?
+ - How does the choice affect convergence and final performance?
+ - What does this tell us about the data distribution?]
+
+
+EXPERIMENT B: BATCH NORMALIZATION
+----------------------------------
+Configurations tested: With and Without Batch Normalization
+
+Results:
+  Without BatchNorm: Train=0.005406, Val=0.005269
+  With BatchNorm: Train=0.004564, Val=0.003615
+
+Best configuration: With BatchNorm (Validation Loss: 0.003615)
+
+Observations and Trends:
+[TODO: Analyze the impact of batch normalization. Consider:
+ - Does batch normalization improve training stability?
+ - How does it affect final performance?
+ - Are there any trade-offs (e.g., training time, complexity)?]
+
+
+EXPERIMENT C: L1 AND L2 REGULARIZATION
+---------------------------------------
+Regularization configurations tested: ['None', 'L1=1e-5', 'L1=1e-4', 'L2=1e-5', 'L2=1e-4']
+
+Results:
+  None: Train=0.005518, Val=0.005380
+  L1=1e-5: Train=0.063875, Val=0.063575
+  L1=1e-4: Train=0.064522, Val=0.063609
+  L2=1e-5: Train=0.006894, Val=0.006474
+  L2=1e-4: Train=0.010282, Val=0.009847
+
+Best configuration: None (Validation Loss: 0.005380)
+
+Observations and Trends:
+[TODO: Analyze regularization effects. Consider:
+ - Does regularization help prevent overfitting?
+ - How do L1 and L2 compare?
+ - What is the optimal regularization strength?]
+
+
+EXPERIMENT D: DROPOUT
+----------------------
+Dropout rates tested: [0.0, 0.1, 0.2, 0.3, 0.5]
+
+Results:
+  Rate 0.0: Train=0.005657, Val=0.005504
+  Rate 0.1: Train=0.009834, Val=0.007994
+  Rate 0.2: Train=0.013148, Val=0.009606
+  Rate 0.3: Train=0.016093, Val=0.011686
+  Rate 0.5: Train=0.022533, Val=0.018233
+
+Best dropout rate: 0.0 (Validation Loss: 0.005504)
+
+Observations and Trends:
+[TODO: Analyze dropout's impact. Consider:
+ - Does dropout improve generalization?
+ - What is the optimal dropout rate?
+ - How does it affect the train/val performance gap?]
+
+
+EXPERIMENT E: LEARNING RATE
+----------------------------
+Learning rates tested: [0.0001, 0.0005, 0.001, 0.005, 0.01]
+
+Results:
+  LR 0.0001: Train=0.014174, Val=0.013861
+  LR 0.0005: Train=0.007328, Val=0.007162
+  LR 0.001: Train=0.005359, Val=0.005229
+  LR 0.005: Train=0.004173, Val=0.004222
+  LR 0.01: Train=0.004769, Val=0.005272
+
+Best learning rate: 0.005 (Validation Loss: 0.004222)
+
+Observations and Trends:
+[TODO: Analyze learning rate effects. Consider:
+ - How does learning rate affect convergence speed?
+ - What happens with too high or too low learning rates?
+ - Is there a clear optimal value?]
+
+
+EXPERIMENT F: TEST SET EVALUATION
+----------------------------------
+Best model configuration used for test set evaluation:
+- Preprocessing: normalize
+- Batch Normalization: With BatchNorm
+- Regularization: None
+- Dropout: 0.0
+- Learning Rate: 0.005
+
+Test Set Performance (MSE Loss): 0.005745
+
+Comparison:
+- Training Loss: 0.005684
+- Validation Loss: 0.005876
+- Test Loss: 0.005745
+
+Analysis:
+[TODO: Compare test performance to train/val. Consider:
+ - Does the model generalize well to unseen data?
+ - Is test performance similar to validation?
+ - What does this say about the model's robustness?]
+
+
+OVERALL BEST MODEL PARAMETERS
+------------------------------
+Based on validation performance across all experiments:
+- Preprocessing: normalize
+- Batch Normalization: With BatchNorm
+- Regularization: None
+- Dropout Rate: 0.0
+- Learning Rate: 0.005
+- Validation Performance: 0.003615
+- Test Performance: 0.005745
+
+
+GENERAL OBSERVATIONS
+--------------------
+[TODO: Provide high-level insights about:
+ 1. Which technique had the most impact on performance?
+ 2. Were there any surprising results?
+ 3. How do these techniques interact with each other?
+ 4. What are the key takeaways for training autoencoders?
+ 5. Recommendations for future improvements?]
+
